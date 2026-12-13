@@ -1,4 +1,4 @@
-# अवधेश संग श्रीदेवी · Awadhesh weds Sridevi
+# डॉ. अवधेश प्रताप सिंह (गोविन्द) संग डॉ. के. एन. श्रीदेवी · Dr. Avdhesh Pratap Singh (Govind) weds Dr. K N Sridevi
 
 Wedding invitation website. A static page: `index.html` and the `img/` folder.
 
