@@ -220,28 +220,40 @@ section{position:relative;padding:clamp(42px,11vw,58px) var(--px);text-align:cen
 <svg class="torn" data-top="var(--maroon)" data-bottom="var(--cream)" aria-hidden="true"></svg>
 
 <style>
-.who{position:relative;margin:0 0 6px}
-.frame{position:relative;width:min(292px,calc(100vw - 64px));aspect-ratio:1;margin:0 auto clamp(38px,11vw,52px)}
-.frame .mandala{left:-11.64%;top:-11.64%;width:123.29%;height:123.29%;opacity:.55}
-.frame img{position:absolute;left:12.33%;top:12.33%;width:75.34%;height:75.34%;object-fit:cover;border-radius:50%}
-.frame>.ol{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.frame>.fl{position:absolute;left:-3.42%;bottom:-10.27%;width:106.85%;height:27.4%;overflow:visible}
-.who h3{font-size:clamp(23px,6.5vw,31px);color:var(--rose);line-height:1.45;text-wrap:balance}
-.who .en{font-size:clamp(16px,4.5vw,20px);color:var(--gold)}
-.who p.par{margin-top:8px}
-.who .cap{color:var(--gold)}
-.amp{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(44px,12vw,58px);color:var(--gold);margin:14px 0 26px}
+.couple-wrap{position:relative;width:min(324px,calc(100vw - 56px));margin:36px auto 0}
+.couple-wrap .mandala{left:50%;top:30%;width:128%;aspect-ratio:1;margin-left:-64%;transform-origin:center;transform:translateY(-50%);opacity:.42;z-index:0;animation:spinC 80s linear infinite}
+@keyframes spinC{from{transform:translateY(-50%) rotate(0deg)}to{transform:translateY(-50%) rotate(360deg)}}
+.couple-crown{position:absolute;left:50%;top:-18px;width:54px;height:28px;margin-left:-27px;z-index:4;filter:drop-shadow(0 2px 4px rgba(90,40,0,.3))}
+.couple-arch{position:relative;z-index:1;width:100%;aspect-ratio:9/14.2;border-radius:999px 999px 22px 22px;overflow:hidden;border:4px solid #C9962F;background:#3A0A1B;box-shadow:0 0 0 2px #FFF6D0,0 0 0 4px #7A1533,0 18px 34px rgba(70,20,10,.3)}
+.couple-arch img{width:100%;height:100%;object-fit:cover;object-position:center 46%;display:block}
+.couple-arch::after{content:"";position:absolute;inset:7px;border-radius:999px 999px 15px 15px;border:1.5px solid rgba(255,244,200,.72);pointer-events:none}
+.couple-fl{position:absolute;left:-24px;right:-24px;bottom:-22px;width:calc(100% + 48px);height:86px;z-index:3;pointer-events:none;overflow:visible}
+.couple-cap{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:28px auto 0;max-width:340px}
+.couple-cap .side{color:var(--gold);font-size:11.5px;letter-spacing:.14em}
+.couple-cap .side.l{text-align:right}
+.couple-cap .side.r{text-align:left}
+.couple-cap .amp{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:32px;line-height:1;color:var(--rose);margin:0}
 </style>
 <section id="couple">
   <div class="head rv"><span class="cap">Introducing</span><h2>वर एवं वधू</h2><p class="en">The groom &amp; the bride</p></div>
-  <div class="who rv">
-    <div class="frame" data-img="img/groom.webp" data-alt="डॉ. अवधेश प्रताप सिंह (गोविन्द दांगी)"></div>
-    <p class="cap">वर · The groom</p>
+  <div class="couple-wrap rv">
+    <svg class="mandala" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+    <svg class="couple-crown" viewBox="0 0 60 30" aria-hidden="true">
+      <path d="M30 2L38 14L30 26L22 14Z" fill="#E9C97E" stroke="#8A5A0C" stroke-width="1.5"/>
+      <circle cx="30" cy="14" r="3" fill="#7A1533"/>
+      <path d="M4 22Q14 20 21 15M56 22Q46 20 39 15" fill="none" stroke="#C9962F" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="10" cy="21" r="2.2" fill="#E9C97E" stroke="#8A5A0C" stroke-width=".8"/>
+      <circle cx="50" cy="21" r="2.2" fill="#E9C97E" stroke="#8A5A0C" stroke-width=".8"/>
+    </svg>
+    <div class="couple-arch">
+      <img src="img/couple.jpg" alt="डॉ. अवधेश प्रताप सिंह (गोविन्द दांगी) एवं डॉ. के. एन. श्रीदेवी">
+    </div>
+    <svg class="couple-fl" viewBox="0 0 372 86" aria-hidden="true"></svg>
   </div>
-  <p class="amp">&amp;</p>
-  <div class="who rv">
-    <div class="frame" data-img="img/bride.webp" data-alt="डॉ. के. एन. श्रीदेवी"></div>
-    <p class="cap">वधू · The bride</p>
+  <div class="couple-cap rv">
+    <span class="cap side l">वर · The groom</span>
+    <span class="amp">&amp;</span>
+    <span class="cap side r">वधू · The bride</span>
   </div>
 </section>
 <svg class="torn" data-top="var(--cream)" data-bottom="var(--maroon)" aria-hidden="true"></svg>
@@ -592,6 +604,15 @@ $$('.torn').forEach(function (s, i) {
     f.innerHTML = '<svg class="mandala" viewBox="-100 -100 200 200" aria-hidden="true"></svg><img alt="' + f.dataset.alt + '" src="' + f.dataset.img + '"><svg class="ol" viewBox="0 0 292 292" aria-hidden="true">' + o + '</svg><svg class="fl" viewBox="0 0 312 80" aria-hidden="true">' + fl + '</svg>';
   });
   $$('.frame .mandala').forEach(function (m) { m.innerHTML = $('#hero .mandala').innerHTML; });
+  $$('.couple-fl').forEach(function (el) {
+    var fl = '';
+    [[44, 1], [328, -1]].forEach(function (p) {
+      var x = p[0], d = p[1];
+      fl += leaf(x, 48, 60 * d, 50) + leaf(x, 48, 112 * d, 42) + leaf(x, 48, -130 * d, 36)
+        + flower(x, 46, 16) + rose(x + 24 * d, 58, 12.5, '#C2123A') + flower(x + 44 * d, 64, 9) + rose(x - 16 * d, 62, 10, '#E8456A');
+    });
+    el.innerHTML = fl;
+  });
   var o = '<path d="M0 6Q100 46 200 12Q300 46 400 6" fill="none" stroke="#8A6A2A"/>';
   for (var i = 1; i < 24; i++) { var x = i * 400 / 24, u = (x % 200) / 200, y = (x < 200 ? 6 + 6 * u : 12 - 6 * u) + 68 * u * (1 - u); o += '<circle cx="' + x.toFixed(1) + '" cy="' + (y + 5).toFixed(1) + '" r="4.5" fill="' + ['#FFD24A', '#FF8A3C', '#F4587A'][i % 3] + '" style="animation-delay:' + (i % 5 * .3) + 's"/>'; }
   $$('#lights,.lights').forEach(function (l) { l.innerHTML = o; });
