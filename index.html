@@ -705,7 +705,7 @@ if ('IntersectionObserver' in window) {
   $('#form').addEventListener('submit', function (e) { e.preventDefault(); });
   $('#less').addEventListener('click', function () { guests = Math.max(1, guests - 1); sync(); });
   $('#more').addEventListener('click', function () { guests = Math.min(20, guests + 1); sync(); });
-  send.addEventListener('click', function (e) { if (!named()) { e.preventDefault(); return; } msg.textContent = RSVP_NUMBER ? 'Tap Send in WhatsApp' : 'Choose the family's number in WhatsApp and send'; });
+  send.addEventListener('click', function (e) { if (!named()) { e.preventDefault(); return; } msg.textContent = RSVP_NUMBER ? 'Tap Send in WhatsApp' : 'Choose the family\'s number in WhatsApp and send'; });
   $('#copy').addEventListener('click', function () {
     if (!named()) return;
     var ok = function () { msg.textContent = 'Message copied'; }, no = function () { msg.textContent = 'Could not copy. Use the WhatsApp button.'; };
