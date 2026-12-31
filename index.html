@@ -83,7 +83,7 @@ button{font:inherit;cursor:pointer}
 #music:not(.off) .slash{display:none}
 </style>
 <div id="cover">
-  <button id="env" aria-label="Open the invitation">
+  <button id="env" aria-label="Open the invitation" onclick="var c=document.getElementById('cover');this.classList.add('open');document.getElementById('tap').style.opacity='0';setTimeout(function(){c.classList.add('gone');document.body.classList.remove('locked');var m=document.getElementById('music');if(m)m.classList.add('show');},window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:1600);">
     <svg viewBox="0 0 460 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <image href="img/emboss-ivory.webp" width="460" height="900" preserveAspectRatio="xMidYMid slice"/>
       <path d="M0 160L230 540L0 900Z M460 160L230 540L460 900Z" fill="#8A6A2A" opacity=".07"/>
