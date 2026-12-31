@@ -177,7 +177,7 @@ section{position:relative;padding:clamp(42px,11vw,58px) var(--px);text-align:cen
     <div class="gbox"><svg class="mandala" viewBox="-100 -100 200 200" aria-hidden="true"></svg><img class="gn" src="img/ganesh.webp" alt="Lord Ganesha"></div>
     <p style="color:var(--gold);font-weight:700">Blessings of Lord Ganesha</p>
     <p class="cap" style="color:#8A5A10;margin:8px 0 0">The wedding invitation of</p>
-    <h1><span class="gold">Dr. Govind Dangi <small style="font-size:.68em;color:inherit">(Govind Dangi)</small></span><i style="color:#9A6A14">&amp;</i><span class="gold">Dr. K. N. Sridevi</span></h1>
+    <h1><span class="gold">Dr. Govind Dangi</span><i style="color:#9A6A14">&amp;</i><span class="gold">Dr. K. N. Sridevi</span></h1>
     <p class="en" style="font-size:20px;padding:0 12px">Dr. Govind Dangi weds Dr. K. N. Sridevi</p>
     <p class="ribbon">Friday, 29 January 2027 · Kurwai</p>
   </div>
@@ -273,7 +273,7 @@ section{position:relative;padding:clamp(42px,11vw,58px) var(--px);text-align:cen
     </div>
     <div id="cord"><button id="knob" aria-label="Pull to reveal the date">A&amp;S</button></div>
   </div>
-  <div class="row" id="after"><a class="btn fill" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Dr.+Avdhesh+Pratap+Singh+%28Govind%29+weds+Dr.+K+N+Sridevi&amp;dates=20270129/20270130&amp;location=Patel+Land+Mark,+Sironj+Road,+Kurwai,+Vidisha&amp;details=Dwarchar+and+Panigrahan+Sanskar">Add to calendar</a></div>
+  <div class="row" id="after"><a class="btn fill" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Dr.+Govind+Dangi+weds+Dr.+K.+N.+Sridevi&amp;dates=20270129/20270130&amp;location=Patel+Land+Mark,+Sironj+Road,+Kurwai,+Vidisha,+Madhya+Pradesh&amp;details=Wedding+ceremony+and+traditional+rituals">Add to calendar</a></div>
 </section>
 
 <style>
@@ -289,7 +289,7 @@ section{position:relative;padding:clamp(42px,11vw,58px) var(--px);text-align:cen
 </style>
 <section id="night">
   <div class="head rv"><h2 id="cdh">Countdown to the Baraat</h2><p class="en">Until the baraat · 29 January, 10 am</p></div>
-  <div id="count" class="rv"><div><b id="cd">–</b><span>Days</span></div><div><b id="ch">–</b><span>Hours</span></div><div><b id="cm">–</b><span>Minuteses</span></div><div><b id="cs">–</b><span>Seconds</span></div></div>
+  <div id="count" class="rv"><div><b id="cd">–</b><span>Days</span></div><div><b id="ch">–</b><span>Hours</span></div><div><b id="cm">–</b><span>Minutes</span></div><div><b id="cs">–</b><span>Seconds</span></div></div>
 </section>
 <svg class="torn" data-top="var(--maroon)" data-bottom="var(--cream)" aria-hidden="true"></svg>
 <style>
@@ -403,7 +403,7 @@ section{position:relative;padding:clamp(42px,11vw,58px) var(--px);text-align:cen
     <svg id="lights" viewBox="0 0 400 46" aria-hidden="true" style="display:block;width:100%;margin-bottom:-6px"></svg>
     <img class="pic" src="img/venue.webp" alt="Illuminated wedding venue at night">
     <h3>Patel Land Mark</h3>
-    <p>Sironj Road, Kurwai, Vidisha, Madhya Pradesh<br><span class="en">Patel Land Mark, Sironj Road, Kurwai, Vidisha, Madhya Pradesh</span></p>
+    <p>Sironj Road, Kurwai, Vidisha, Madhya Pradesh</p>
     <div class="row"><a class="btn fill" target="_blank" rel="noopener" href="https://www.google.com/maps/place/The+patel+landmark/@24.1231875,78.0316126,643m/data=!3m1!1e3!4m6!3m5!1s0x397967001e42e541:0xcbd9cedd72f4356a!8m2!3d24.1231875!4d78.0341875!16s%2Fg%2F11x7y9910q">Get directions</a></div>
   </div>
 </section>
@@ -824,10 +824,19 @@ function petals() {
 (function () {
   var cover = $('#cover'), env = $('#env'), opened = false;
   env.addEventListener('click', function () {
-    if (opened) return; opened = true;
-    music(true); burst($('#seal'), true);
-    env.classList.add('open'); $('#tap').style.opacity = 0;
-    setTimeout(function () { cover.classList.add('gone'); document.body.classList.remove('locked'); $('#music').classList.add('show'); petals(); }, calm ? 100 : 2100);
+    if (opened) return;
+    opened = true;
+    // The invitation must unlock even if optional audio or decorative effects fail.
+    env.classList.add('open');
+    $('#tap').style.opacity = 0;
+    setTimeout(function () {
+      cover.classList.add('gone');
+      document.body.classList.remove('locked');
+      $('#music').classList.add('show');
+      try { petals(); } catch (e) {}
+    }, calm ? 100 : 2100);
+    try { music(true); } catch (e) {}
+    try { burst($('#seal'), true); } catch (e) {}
   });
 })();
 </script>
