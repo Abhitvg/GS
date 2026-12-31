@@ -49,6 +49,307 @@ button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #E9A93B;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="royal-upgrade">
+/* Smooth scrolling & elevated velvet desktop stage */
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(ellipse 90% 65% at 50% 0%,#5A142B 0%,#330816 58%,#1F040E 100%) fixed;
+}
+@media (min-width:540px){
+  body{
+    background-image:
+      radial-gradient(circle at 18% 22%,rgba(233,201,126,.09) 0,transparent 38%),
+      radial-gradient(circle at 84% 74%,rgba(196,65,92,.11) 0,transparent 42%),
+      radial-gradient(ellipse 90% 65% at 50% 0%,#5A142B 0%,#330816 58%,#1F040E 100%);
+  }
+  main{
+    margin:26px auto;
+    border-radius:22px;
+    border:1px solid rgba(233,201,126,.42);
+    box-shadow:
+      0 30px 90px rgba(0,0,0,.62),
+      0 0 0 1px rgba(233,201,126,.14),
+      0 0 0 8px rgba(48,8,22,.82),
+      0 0 0 9px rgba(233,201,126,.18);
+  }
+  #env{
+    border-radius:22px;
+    border:1px solid rgba(233,201,126,.38);
+    box-shadow:0 30px 90px rgba(0,0,0,.65);
+  }
+}
+
+/* Scroll progress ribbon */
+#prog{
+  position:fixed;left:50%;top:0;transform:translateX(-50%);
+  width:min(100vw,480px);height:3px;z-index:45;pointer-events:none;
+  background:rgba(233,201,126,.14);
+}
+#prog i{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,#B8862A,#FFE9A0,#D9A93F);
+  box-shadow:0 0 8px rgba(255,228,138,.75);
+  transition:width .08s linear;
+}
+
+/* Envelope cover polish */
+#seal{
+  filter:drop-shadow(0 8px 16px rgba(60,12,20,.55)) drop-shadow(0 0 22px rgba(233,201,126,.35));
+  animation:sealPulse 3.2s ease-in-out infinite;
+}
+.open #seal{animation:none}
+@keyframes sealPulse{
+  0%,100%{filter:drop-shadow(0 8px 16px rgba(60,12,20,.55)) drop-shadow(0 0 14px rgba(233,201,126,.22))}
+  50%{filter:drop-shadow(0 10px 20px rgba(60,12,20,.62)) drop-shadow(0 0 30px rgba(233,201,126,.55))}
+}
+#env::after{
+  content:"";position:absolute;inset:12px;border-radius:14px;pointer-events:none;
+  border:1px solid rgba(184,145,74,.45);
+  box-shadow:inset 0 0 0 4px rgba(255,249,236,.18),inset 0 0 0 5px rgba(184,145,74,.25);
+}
+
+/* Global buttons & micro-interactions */
+.btn{
+  transition:transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease,background .2s ease,color .2s ease;
+  position:relative;overflow:hidden;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(120,60,10,.2)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.fill{
+  background:linear-gradient(180deg,#B83251 0%,#8E1736 52%,#6B0E28 100%);
+  border-color:#F0D284;
+  box-shadow:inset 0 1px 0 rgba(255,246,214,.38),0 6px 18px rgba(85,12,32,.34);
+}
+.btn.fill::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,244,204,.28) 48%,transparent 70%);
+  transform:translateX(-120%);
+  animation:btnSweep 5.5s ease-in-out infinite;
+}
+@keyframes btnSweep{0%,68%{transform:translateX(-120%)}100%{transform:translateX(140%)}}
+.nav button{
+  transition:transform .18s ease,background .2s ease,color .2s ease,box-shadow .2s ease;
+  background:rgba(255,250,238,.65);
+  box-shadow:0 3px 10px rgba(100,50,10,.12);
+}
+.nav button:hover{background:var(--maroon);color:var(--gold2);border-color:var(--gold2);transform:scale(1.06)}
+.nav button:active{transform:scale(.95)}
+.nav span{
+  padding:5px 14px;border-radius:999px;
+  background:rgba(168,120,42,.09);border:1px solid rgba(168,120,42,.28);
+}
+
+/* Music toggle living ring */
+#music{
+  box-shadow:0 6px 18px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,242,190,.35);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+#music:hover{transform:scale(1.06)}
+#music:not(.off){animation:musicGlow 2.4s ease-in-out infinite}
+@keyframes musicGlow{
+  0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.38),0 0 0 0 rgba(233,201,126,.48)}
+  50%{box-shadow:0 6px 20px rgba(0,0,0,.44),0 0 0 9px rgba(233,201,126,0)}
+}
+
+/* Hero halo & beveled ribbon */
+#hero .gbox::before{
+  content:"";position:absolute;left:50%;top:50%;width:150px;height:150px;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,232,158,.72) 0%,rgba(255,232,158,.18) 52%,transparent 74%);
+}
+#hero .ribbon{
+  background:linear-gradient(180deg,#B02B4B 0%,#7E1331 55%,#5F0B22 100%);
+  box-shadow:inset 0 1px 0 rgba(255,245,204,.45),0 0 0 4px rgba(233,201,126,.34),0 8px 20px rgba(95,12,35,.34);
+  letter-spacing:.02em;
+}
+#hero::before{
+  content:"";position:absolute;inset:0 0 55% 0;pointer-events:none;z-index:2;
+  background-image:
+    radial-gradient(circle at 12% 18%,rgba(255,242,190,.85) 0 1.6px,transparent 2.4px),
+    radial-gradient(circle at 86% 24%,rgba(255,242,190,.8) 0 1.5px,transparent 2.2px),
+    radial-gradient(circle at 24% 46%,rgba(255,234,160,.7) 0 1.4px,transparent 2.2px),
+    radial-gradient(circle at 78% 48%,rgba(255,234,160,.7) 0 1.6px,transparent 2.4px),
+    radial-gradient(circle at 52% 8%,rgba(255,246,204,.75) 0 1.4px,transparent 2px);
+  animation:tw 3.2s ease-in-out infinite;
+}
+
+/* Scroll parchment corner ornaments */
+.scroll .paper>div{
+  background:
+    radial-gradient(circle at 50% 0%,rgba(255,255,255,.65),transparent 52%),
+    radial-gradient(120% 80% at 50% 40%,#FFFDF3,#F4E1B8);
+  box-shadow:inset 0 16px 26px rgba(120,72,18,.22),inset 0 -16px 26px rgba(120,72,18,.22),inset 0 0 32px rgba(150,100,30,.28);
+}
+.words{
+  position:relative;
+  border:1.5px solid rgba(168,120,42,.62)!important;
+  box-shadow:inset 0 0 0 4px rgba(255,251,238,.7),inset 0 0 0 5px rgba(168,120,42,.28);
+  border-radius:6px;
+}
+.words::before,.words::after{
+  content:"◆";position:absolute;left:50%;transform:translateX(-50%);
+  color:#C9962F;font-size:11px;line-height:1;padding:0 10px;
+  background:#FCF4DE;
+}
+.words::before{top:-6px}
+.words::after{bottom:-6px}
+
+/* Couple arch aura & gilded nameplate */
+.couple-wrap::before{
+  content:"";position:absolute;left:50%;top:32%;width:136%;aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(244,206,120,.38) 0%,rgba(244,206,120,.1) 48%,transparent 72%);
+}
+.couple-arch{
+  border-color:#D8A845!important;
+  box-shadow:
+    0 0 0 2px #FFF8DF,
+    0 0 0 4px #7A1533,
+    0 0 0 6px rgba(216,168,69,.32),
+    0 22px 42px rgba(68,18,12,.34)!important;
+}
+.couple-cap{
+  padding:9px 16px;border-radius:999px;
+  background:linear-gradient(180deg,#FFFBF0,#F6E8C8);
+  border:1px solid rgba(197,154,70,.55);
+  box-shadow:0 6px 18px rgba(110,55,15,.13),inset 0 1px 0 rgba(255,255,255,.85);
+}
+
+/* Save the Date & Countdown royal polish */
+#card{
+  box-shadow:0 16px 34px rgba(0,0,0,.48),0 0 0 1px rgba(255,236,178,.28)!important;
+}
+#card .under::after{
+  content:"";position:absolute;inset:9px;border-radius:8px;pointer-events:none;
+  border:1px solid rgba(168,120,42,.38);
+}
+#knob{
+  animation:knobPulse 2.4s ease-in-out infinite;
+}
+@keyframes knobPulse{
+  0%,100%{box-shadow:0 8px 18px rgba(0,0,0,.48),0 0 0 0 rgba(233,201,126,.45)}
+  50%{box-shadow:0 8px 20px rgba(0,0,0,.52),0 0 0 10px rgba(233,201,126,0)}
+}
+#night{
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 48%,rgba(155,39,67,.35) 0%,transparent 70%),
+    radial-gradient(circle at 20% 25%,rgba(233,201,126,.14) 0%,transparent 45%),
+    radial-gradient(circle at 82% 72%,rgba(116,58,160,.28) 0%,transparent 45%),
+    linear-gradient(180deg,#571229,#260C38 30%,#12092E 70%,#571229)!important;
+}
+#count div{
+  box-shadow:
+    inset 0 2px 10px rgba(255,232,162,.22),
+    inset 0 -4px 12px rgba(10,2,20,.55),
+    0 8px 22px rgba(0,0,0,.38),
+    0 0 20px rgba(233,201,126,.28)!important;
+}
+
+/* Gallery polaroids refined tape & shadow */
+.photo{
+  background:linear-gradient(180deg,#FFFFFF 0%,#FFFDF7 100%)!important;
+  box-shadow:0 16px 32px rgba(64,26,8,.28),0 2px 6px rgba(64,26,8,.14)!important;
+  border-radius:3px;
+}
+.photo::before{
+  background:linear-gradient(135deg,rgba(233,201,126,.82),rgba(196,144,44,.68))!important;
+  box-shadow:0 2px 5px rgba(110,70,15,.18);
+  border-radius:1px;
+}
+
+/* Event book royal cover */
+#front{
+  background:
+    radial-gradient(circle at 50% 28%,#8E1736 0%,#680D27 58%,#4A081B 100%)!important;
+  box-shadow:inset 0 0 40px rgba(0,0,0,.35);
+}
+#front::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(125deg,rgba(255,244,204,.16) 0%,transparent 32%,transparent 68%,rgba(0,0,0,.18) 100%);
+}
+#book .page{
+  box-shadow:0 12px 26px rgba(58,18,12,.22);
+}
+
+/* Venue framed card & address plaque */
+#venue .pic{
+  border:4px solid #D8A845!important;
+  box-shadow:
+    0 0 0 2px #FFF8DF,
+    0 0 0 4px rgba(122,21,51,.75),
+    0 16px 32px rgba(80,34,10,.26)!important;
+}
+#venue .venue-card{
+  margin-top:16px;padding:18px 16px 20px;border-radius:16px;
+  background:linear-gradient(180deg,#FFFBF0,#F6E8C8);
+  border:1px solid rgba(197,154,70,.52);
+  box-shadow:0 10px 24px rgba(100,50,12,.11),inset 0 1px 0 rgba(255,255,255,.85);
+}
+#venue .venue-card h3{margin-top:0!important}
+
+/* RSVP elevated letter & wax seal */
+#form{
+  border:1px solid rgba(197,154,70,.42);
+  border-bottom:0;
+  box-shadow:0 -8px 28px rgba(70,28,10,.16),inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+#form>i{
+  box-shadow:
+    0 4px 12px rgba(60,10,20,.42),
+    inset 0 0 0 6px rgba(0,0,0,.16),
+    inset 0 0 0 8px rgba(233,201,126,.55)!important;
+}
+#form input[type=text]:focus,#form textarea:focus{
+  outline:none;border-bottom-color:var(--rose);
+  box-shadow:0 2px 0 rgba(155,39,67,.18);
+}
+.chips span{
+  transition:transform .16s ease,background .18s ease,color .18s ease,box-shadow .18s ease;
+  background:rgba(255,255,255,.55);
+}
+.chips span:hover{border-color:var(--rose)}
+.chips input:checked+span{
+  background:linear-gradient(180deg,#B02B4B,#871735)!important;
+  box-shadow:0 4px 12px rgba(120,18,45,.28);
+}
+.step button{
+  transition:transform .16s ease,background .18s ease,color .18s ease;
+  background:rgba(255,255,255,.55);
+}
+.step button:hover{background:var(--maroon);color:var(--gold2);border-color:var(--gold2)}
+.step button:active{transform:scale(.94)}
+
+/* Regal closing card */
+.wishes-card{
+  position:relative;padding:34px 20px 30px;border-radius:18px;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(255,255,255,.78),transparent 62%),
+    linear-gradient(180deg,#FFFBF1 0%,#F5E4BE 100%);
+  border:1.5px solid rgba(184,136,42,.58);
+  box-shadow:
+    inset 0 0 0 6px rgba(255,252,244,.65),
+    inset 0 0 0 7px rgba(184,136,42,.26),
+    0 14px 32px rgba(92,42,10,.14);
+}
+.wishes-card::before,.wishes-card::after{
+  content:"✦";position:absolute;left:50%;transform:translateX(-50%);
+  color:#C9962F;font-size:13px;line-height:1;padding:0 12px;
+  background:var(--cream);border-radius:999px;
+}
+.wishes-card::before{top:-7px}
+.wishes-card::after{bottom:-7px}
+.wishes-div{
+  width:110px;height:1px;margin:14px auto;
+  background:linear-gradient(90deg,transparent,#C9962F,transparent);
+}
+
+/* Reduced motion safety */
+@media (prefers-reduced-motion:reduce){
+  #seal,#knob,#music:not(.off),#hero::before,.btn.fill::after{animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
 </head>
 <body class="locked">
 
@@ -121,6 +422,7 @@ button{font:inherit;cursor:pointer}
 </button>
 
 <main>
+<div id="prog" aria-hidden="true"><i></i></div>
 <style>
 section{position:relative;padding:clamp(42px,11vw,58px) var(--px);text-align:center}
 .js .scroll.rv{opacity:1;transform:none}
@@ -416,9 +718,11 @@ section{position:relative;padding:clamp(42px,11vw,58px) var(--px);text-align:cen
   <div class="rv">
     <svg id="lights" viewBox="0 0 400 46" aria-hidden="true" style="display:block;width:100%;margin-bottom:-6px"></svg>
     <img class="pic" src="img/venue.webp" alt="रात में रोशन महल का चित्र">
-    <h3>पटेल लैण्ड मार्क</h3>
-    <p>सिरोंज रोड, कुरवाई, जि. विदिशा (म.प्र.)<br><span class="en">Patel Land Mark, Sironj Road, Kurwai, Vidisha (M.P.)</span></p>
-    <div class="row"><a class="btn fill" target="_blank" rel="noopener" href="https://www.google.com/maps/place/The+patel+landmark/@24.1231875,78.0316126,643m/data=!3m1!1e3!4m6!3m5!1s0x397967001e42e541:0xcbd9cedd72f4356a!8m2!3d24.1231875!4d78.0341875!16s%2Fg%2F11x7y9910q">रास्ता देखें · Get directions</a></div>
+    <div class="venue-card">
+      <h3>पटेल लैण्ड मार्क</h3>
+      <p>सिरोंज रोड, कुरवाई, जि. विदिशा (म.प्र.)<br><span class="en">Patel Land Mark, Sironj Road, Kurwai, Vidisha (M.P.)</span></p>
+      <div class="row"><a class="btn fill" target="_blank" rel="noopener" href="https://www.google.com/maps/place/The+patel+landmark/@24.1231875,78.0316126,643m/data=!3m1!1e3!4m6!3m5!1s0x397967001e42e541:0xcbd9cedd72f4356a!8m2!3d24.1231875!4d78.0341875!16s%2Fg%2F11x7y9910q"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>रास्ता देखें · Get directions</a></div>
+    </div>
   </div>
 </section>
 
@@ -476,12 +780,13 @@ textarea{resize:none}
   </div>
 </section>
 
-<section style="padding-top:26px;padding-bottom:76px">
-  <div class="rv">
-    <p class="en" style="font-size:22px;color:var(--gold)">With love and warm wishes</p>
-    <p class="cap" style="color:var(--gold);margin-top:14px">विनीत</p>
-    <h2 style="font-size:25px;color:var(--rose);line-height:1.45">डॉ. अवधेश प्रताप सिंह<br><span style="font-size:.86em">(गोविन्द दांगी) एवं परिवार</span></h2>
-    <p style="margin-top:4px">कुरवाई, विदिशा (म.प्र.)</p>
+<section style="padding-top:26px;padding-bottom:84px">
+  <div class="rv wishes-card">
+    <p class="en" style="font-size:23px;color:var(--gold)">With love and warm wishes</p>
+    <div class="wishes-div" aria-hidden="true"></div>
+    <p class="cap" style="color:var(--gold)">विनीत</p>
+    <h2 style="font-size:26px;color:var(--rose);line-height:1.42;margin-top:4px">डॉ. अवधेश प्रताप सिंह<br><span style="font-size:.86em">(गोविन्द दांगी) एवं परिवार</span></h2>
+    <p style="margin-top:6px;font-weight:500">कुरवाई, विदिशा (म.प्र.)</p>
   </div>
 </section>
 </main>
@@ -815,6 +1120,19 @@ function petals() {
     requestAnimationFrame(frame);
   })();
 }
+
+/* scroll progress ribbon */
+(function () {
+  var bar = $('#prog i');
+  if (!bar) return;
+  function upd() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0).toFixed(1) + '%';
+  }
+  window.addEventListener('scroll', upd, { passive: true });
+  window.addEventListener('resize', upd, { passive: true });
+  upd();
+})();
 
 /* open the envelope */
 (function () {
